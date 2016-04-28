@@ -5,8 +5,8 @@ This project offers a simple method for handling basic configuration for iot pro
 This project is for example used in a Esp8266 web configuration project which will be published in Esp8266WebConfiguration soon. This offers a fancy gui for configure the communications, gpio's and rules. Later more management and features and also supported devices will follow.
 
 
-#include <FS.h>
-#include <ESP8266WiFi.h>
+    #include <FS.h>
+    #include <ESP8266WiFi.h>
 
     #include <ArduinoJson.h>          //https://github.com/bblanchon/ArduinoJson
     #include <Esp8266Configuration.h>
