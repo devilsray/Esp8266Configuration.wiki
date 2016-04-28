@@ -8,29 +8,28 @@ This project is for example used in a Esp8266 web configuration project which wi
 #include <FS.h>
 #include <ESP8266WiFi.h>
 
-#include <ArduinoJson.h>          //https://github.com/bblanchon/ArduinoJson
-#include <Esp8266Configuration.h>
-#include <ESP8266mDNS.h>
+    #include <ArduinoJson.h>          //https://github.com/bblanchon/ArduinoJson
+    #include <Esp8266Configuration.h>
+    #include <ESP8266mDNS.h>
 
-Esp8266Configuration configuration;
+    Esp8266Configuration configuration;
 
-void setup() {
+    void setup() {
+  
+        configuration.read();
+  
+        // perhaps set config if no valid config is set:
+        if (configuration.isWifiStationConfigurationValid() == false) {
+            configuration.setWifiStationSsid("TSET");
+            configuration.setWifiStationPassword("12345678");
+            configuration.write();
+            delay(1000); // ensure configuration is realy in flash
+            configuration.read();
+        }
 
-  
-  configuration.read();
-  
-  // perhaps set config if no valid config is set:
-  if (configuration.isWifiStationConfigurationValid() == false) {
-    configuration.setWifiStationSsid("TSET");
-    configuration.setWifiStationPassword("12345678");
-    configuration.write();
-    delay(1000); // ensure configuration is realy in flash
-    configuration.read();
-  }
-  
-   if (configuration.isWifiStationConfigurationValid()){
-      WiFi.softAP(configuration.getWifiApSsid(), configuration.getWifiApPassword());
-   }
- }
+        if (configuration.isWifiStationConfigurationValid()){
+            WiFi.softAP(configuration.getWifiApSsid(), configuration.getWifiApPassword());
+        }
+    }
 
 
